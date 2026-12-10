@@ -1,0 +1,110 @@
+{
+  "chair": "Ketua PPBD",
+  "divisions": [
+    {
+      "name": "MedKom",
+      "description": "Media, komunikasi, publikasi, dokumentasi, dan pengembangan digital organisasi."
+    },
+    {
+      "name": "Kerohanian",
+      "description": "Pembinaan spiritual, kegiatan puja bakti, dan pengembangan pemahaman Dhamma."
+    },
+    {
+      "name": "Kesenian",
+      "description": "Pengembangan kreativitas melalui musik, tari, dan seni."
+    },
+    {
+      "name": "PPSDM",
+      "description": "Pengembangan kapasitas, karakter, dan sumber daya manusia."
+    },
+    {
+      "name": "EO & Olahraga",
+      "description": "Pengelolaan kegiatan, acara, kebersamaan, dan aktivitas olahraga."
+    },
+    {
+      "name": "Kewirausahaan",
+      "description": "Pengembangan kreativitas usaha dan kemandirian ekonomi."
+    },
+    {
+      "name": "Pendidikan",
+      "description": "Dukungan pendidikan dan kegiatan Sekolah Minggu Buddhis."
+    }
+  ],
+  "page": {
+    "eyebrow": "02 / OUR PEOPLE",
+    "titleLine1": "Satu tujuan.",
+    "titleAccent": "Banyak peran.",
+    "lead": "Setiap individu dan bidang berkontribusi dalam membangun organisasi yang aktif, inklusif, dan bermanfaat.",
+    "sectionLabel": "ORGANIZATIONAL STRUCTURE",
+    "sectionTitle": "Struktur",
+    "sectionAccent": "kepengurusan.",
+    "sectionDescription": "Susunan Pengurus PPBD Periode XXVII, Masa Bakti 2026–2028. Daftar ditampilkan sesuai dokumen kepengurusan yang diberikan.",
+    "boardLabel": "KETUA UMUM",
+    "periodLabel": "PERIODE XXVII · MASA BAKTI 2026–2028",
+    "secretaryTitle": "Sekretaris",
+    "secretaryDescription": "Administrasi organisasi",
+    "treasurerTitle": "Bendahara",
+    "treasurerDescription": "Keuangan organisasi",
+    "divisionLabel": "SUSUNAN PENGURUS SAAT INI",
+    "divisionTitle": "Koordinator bidang",
+    "divisionAccent": "& penanggung jawab.",
+    "heroImagePath": "https://images.unsplash.com/photo-1768306661640-c3310c74e7ae?auto=format&fit=crop&w=2400&q=85",
+    "heroImageAlt": "Foto sementara untuk header PPBD",
+    "heroOverlay": "cinematic",
+    "historyLabel": "OUR JOURNEY",
+    "historyTitle": "Riwayat Ketua Umum",
+    "historyDescription": "Riwayat Ketua Umum dari periode sebelumnya. Nama dan periode akan ditampilkan setelah data historis terverifikasi.",
+    "heroImageCredit": "Alba Calbetó / Unsplash — Community gathering"
+  },
+  "currentTerm": {
+    "period": "XXVII",
+    "servicePeriod": "2026–2028",
+    "chair": "Upa. Piyadasa Zebe Khemako Vijito",
+    "deputies": [
+      {
+        "role": "Wakil Ketua Umum I",
+        "name": "Upa. Bodhi Giri Nelshen Yong"
+      },
+      {
+        "role": "Wakil Ketua Umum II",
+        "name": "Upa. Balaguna Evan Karuna"
+      }
+    ],
+    "coordinators": [
+      {
+        "role": "Koordinator Bidang KSK",
+        "name": "Upi. Dhanadhari Natasya Maharani Mulyadi"
+      },
+      {
+        "role": "Koordinator Bidang Kerohanian",
+        "name": "Upa. Sila Megha Kenrick Liko"
+      },
+      {
+        "role": "Koordinator Bidang Kewirausahaan",
+        "name": "Upi. Panna Megha Carolyn Harenta Putri"
+      },
+      {
+        "role": "Koordinator Bidang Media Komunikasi",
+        "name": "Nicholas Octavius"
+      },
+      {
+        "role": "Koordinator Bidang Event & Olahraga",
+        "name": "Jeanice Audrielle Effendy"
+      },
+      {
+        "role": "Koordinator Bidang Kesenian",
+        "name": "Upa. Jaya Putra Steven Aldo Putra Yanto"
+      },
+      {
+        "role": "Koordinator Bidang Pendidikan",
+        "name": "Upi. Kanina Viriya Kay Oktaviani Tan"
+      },
+      {
+        "role": "Koordinator Bidang PSDM",
+        "name": "Katryn Cecilia"
+      }
+    ]
+  },
+  "formerPresidents": [],
+  "historyEmptyMessage": "Data ketua umum periode sebelumnya belum tersedia. Bagian ini siap diisi setelah daftar nama dan periode dikonfirmasi."
+}

@@ -1,0 +1,39 @@
+{
+  "channels": [
+    {
+      "label": "INSTAGRAM",
+      "value": "@ppbdpalembang",
+      "icon": "instagram",
+      "url": "https://www.instagram.com/ppbdpalembang/"
+    },
+    {
+      "label": "LOCATION",
+      "value": "Maha Wihara Dharmakirti, Palembang",
+      "icon": "map-pin",
+      "url": "https://www.google.com/maps/search/?api=1&query=Maha+Wihara+Dharmakirti+Palembang"
+    },
+    {
+      "label": "EMAIL",
+      "value": "ppbd.plg@gmail.com",
+      "icon": "mail",
+      "url": "mailto:ppbd.plg@gmail.com"
+    }
+  ],
+  "page": {
+    "eyebrow": "06 / GET IN TOUCH",
+    "titleLine1": "Let's build",
+    "titleAccent": "something good.",
+    "lead": "Punya pertanyaan, gagasan, atau ingin berkolaborasi? Kami terbuka untuk terhubung.",
+    "sectionLabel": "CONTACT INFORMATION",
+    "sectionTitle": "Terhubung",
+    "sectionAccent": "dengan PPBD.",
+    "sectionDescription": "Gunakan kanal resmi berikut untuk mendapatkan informasi kegiatan, menyampaikan pertanyaan, atau menjajaki kolaborasi.",
+    "bottomLabel": "WORK WITH US",
+    "bottomTitle": "Persaudaraan tumbuh ketika kita saling terhubung.",
+    "homeButton": "Kembali ke beranda",
+    "heroImagePath": "https://images.unsplash.com/photo-1786035192519-6f97565e3c11?auto=format&fit=crop&w=2400&q=85",
+    "heroImageAlt": "Foto sementara untuk header PPBD",
+    "heroOverlay": "cinematic",
+    "heroImageCredit": "Hai Nguyen / Unsplash — People praying inside a temple"
+  }
+}

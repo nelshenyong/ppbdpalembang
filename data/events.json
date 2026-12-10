@@ -1,0 +1,44 @@
+{
+  "events": [
+    {
+      "title": "Agenda PPBD Berikutnya",
+      "date": "2027-01-01",
+      "dateLabel": "SEGERA",
+      "description": "Perbarui deskripsi kegiatan, tanggal, dan lokasi melalui file JSON.",
+      "location": "Palembang",
+      "status": "upcoming",
+      "image": "",
+      "imageAlt": "Agenda PPBD Berikutnya"
+    },
+    {
+      "title": "Dokumentasi Kegiatan PPBD",
+      "date": "2026-01-01",
+      "dateLabel": "ARSIP",
+      "description": "Tambahkan kegiatan yang telah terlaksana ke dalam arsip.",
+      "location": "Palembang",
+      "status": "past",
+      "image": "",
+      "imageAlt": "Dokumentasi Kegiatan PPBD"
+    }
+  ],
+  "page": {
+    "eyebrow": "03 / WHAT WE DO",
+    "titleLine1": "Ideas into",
+    "titleAccent": "actions.",
+    "lead": "Program dan kegiatan sebagai ruang belajar, melayani, berkreasi, dan memperkuat persaudaraan.",
+    "sectionLabel": "UPCOMING & PAST",
+    "sectionTitle": "Agenda",
+    "sectionAccent": "PPBD.",
+    "sectionDescription": "Informasi kegiatan dapat diperbarui melalui data JSON. Pilih kategori untuk menjelajahi agenda.",
+    "filterAll": "Semua",
+    "filterUpcoming": "Akan datang",
+    "filterPast": "Terlaksana",
+    "statusUpcoming": "Akan datang",
+    "statusPast": "Terlaksana",
+    "emptyMessage": "Belum ada agenda untuk kategori ini.",
+    "heroImagePath": "https://images.pexels.com/photos/18873169/pexels-photo-18873169.jpeg?auto=compress&cs=tinysrgb&w=2400",
+    "heroImageAlt": "Foto sementara untuk header PPBD",
+    "heroOverlay": "cinematic",
+    "heroImageCredit": "Thanh Luu / Pexels — Fog over Buddhist temple"
+  }
+}

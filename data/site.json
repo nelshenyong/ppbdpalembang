@@ -1,0 +1,152 @@
+{
+  "brand": {
+    "name": "PPBD PALEMBANG",
+    "fullName": "Persaudaraan Pemuda Buddhis Dharmakirti",
+    "logoPath": "assets/images/logo-ppbd.webp",
+    "logoAlt": "Logo resmi PPBD Palembang",
+    "homePath": "home/"
+  },
+  "theme": {
+    "paper": "#F3EFE6",
+    "surface": "#FBF9F4",
+    "ink": "#24231F",
+    "muted": "#5F5A51",
+    "blue": "#263B70",
+    "blueDark": "#1D2B50",
+    "yellow": "#C5A15B",
+    "yellowSoft": "#E4D4AE",
+    "red": "#263B70",
+    "line": "#D8D0C2",
+    "charcoal": "#242321"
+  },
+  "navigation": [
+    {
+      "label": "Beranda",
+      "path": "home/",
+      "icon": "house",
+      "key": "home"
+    },
+    {
+      "label": "Tentang",
+      "path": "about/",
+      "icon": "circle-user-round",
+      "key": "about"
+    },
+    {
+      "label": "Organisasi",
+      "path": "organization/",
+      "icon": "network",
+      "key": "organization"
+    },
+    {
+      "label": "Program",
+      "path": "programs/",
+      "icon": "calendar-days",
+      "key": "programs"
+    },
+    {
+      "label": "Dhamma",
+      "path": "dhamma/",
+      "icon": "book-open",
+      "key": "dhamma"
+    },
+    {
+      "label": "Media",
+      "path": "media/",
+      "icon": "images",
+      "key": "media"
+    },
+    {
+      "label": "Kontak",
+      "path": "contact/",
+      "icon": "message-circle",
+      "key": "contact"
+    }
+  ],
+  "footer": {
+    "brandLine": "Bertumbuh dalam Dhamma, berkarya dalam persaudaraan.",
+    "copyright": "PPBD Palembang"
+  },
+  "loader": {
+    "caption": "PERSAUDARAAN PEMUDA BUDDHIS DHARMAKIRTI",
+    "duration": 430,
+    "enabled": true
+  },
+  "shared": {
+    "navToggleLabel": "Buka menu",
+    "backToTopLabel": "Kembali ke atas"
+  },
+  "pages": {
+    "home": {
+      "title": "Beranda | PPBD Palembang",
+      "description": "Website resmi Persaudaraan Pemuda Buddhis Dharmakirti Palembang."
+    },
+    "about": {
+      "title": "Tentang PPBD | PPBD Palembang",
+      "description": "Profil, sejarah, visi, misi, dan nilai Persaudaraan Pemuda Buddhis Dharmakirti."
+    },
+    "organization": {
+      "title": "Organisasi | PPBD Palembang",
+      "description": "Struktur kepengurusan dan bidang PPBD Palembang."
+    },
+    "programs": {
+      "title": "Program & Kegiatan | PPBD Palembang",
+      "description": "Program kerja, agenda, dan kegiatan PPBD Palembang."
+    },
+    "dhamma": {
+      "title": "Dhamma Center | PPBD Palembang",
+      "description": "Pusat literasi dan refleksi Dhamma untuk pemuda Buddhis."
+    },
+    "media": {
+      "title": "Media Center | PPBD Palembang",
+      "description": "Berita, dokumentasi foto, video, dan publikasi PPBD."
+    },
+    "contact": {
+      "title": "Kontak PPBD | PPBD Palembang",
+      "description": "Hubungi dan berkolaborasi dengan PPBD Palembang."
+    }
+  },
+  "glass": {
+    "strength": "strong",
+    "background": "rgba(28, 29, 31, 0.34)",
+    "border": "rgba(255,255,255,0.28)",
+    "blur": "24px",
+    "saturation": "165%"
+  },
+  "parallax": {
+    "enabled": true,
+    "heroMode": "layered-sticky",
+    "mobileReduced": true
+  },
+  "motion": {
+    "heroTransition": true,
+    "heroFadeDistance": 0.82,
+    "heroLift": 34,
+    "decorLift": 20,
+    "parallaxStrength": 0.055,
+    "revealDuration": 720,
+    "revealDistance": 28,
+    "stagger": 90,
+    "sectionSnap": "proximity"
+  },
+  "socials": [
+    {
+      "platform": "Instagram",
+      "label": "@ppbdpalembang",
+      "url": "https://www.instagram.com/ppbdpalembang/",
+      "icon": "instagram"
+    },
+    {
+      "platform": "TikTok",
+      "label": "@ppbd_palembang",
+      "url": "https://www.tiktok.com/@ppbd_palembang",
+      "icon": "music-2"
+    },
+    {
+      "platform": "YouTube",
+      "label": "PPBD Palembang",
+      "url": "https://www.youtube.com/results?search_query=PPBD+Palembang",
+      "icon": "youtube"
+    }
+  ]
+}

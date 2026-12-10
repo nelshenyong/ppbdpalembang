@@ -1,0 +1,100 @@
+{
+  "description": "Persaudaraan Pemuda Buddhis Dharmakirti (PPBD) merupakan wadah berkumpulnya muda-mudi Buddhis di lingkungan Vihara Dharmakirti, Palembang. PPBD menjadi ruang bagi generasi muda untuk mengembangkan minat dan bakat, membina diri, mempererat persaudaraan, serta berpartisipasi dalam kegiatan sosial dan pengembangan Buddha Dhamma.",
+  "vision": "Menjadi organisasi pemuda yang berkemampuan besar dalam memberikan dampak perubahan sikap mental dan spiritual yang positif bagi pemuda Buddhis di Palembang.",
+  "mission": [
+    "Mengemban amanat Buddha Sakyamuni untuk penyebaran Dharma.",
+    "Meningkatkan kualitas pemuda Buddhis Palembang."
+  ],
+  "page": {
+    "eyebrow": "01 / WHO WE ARE",
+    "titleLine1": "Mengenal",
+    "titleAccent": "PPBD.",
+    "lead": "Persaudaraan Pemuda Buddhis Dharmakirti — wadah bertumbuh dan berkarya bagi pemuda Buddhis di Palembang.",
+    "storyLabel": "OUR STORY / 01",
+    "sectionLabel": "PROFIL ORGANISASI",
+    "storyTitle": "Berawal dari tekad,",
+    "storyAccent": "tumbuh dalam persaudaraan.",
+    "visionLabel": "OUR VISION",
+    "visionTitle": "Visi",
+    "missionLabel": "OUR MISSION",
+    "missionTitle": "Misi",
+    "valuesLabel": "OUR VALUES",
+    "valuesTitle": "Nilai yang menjadi",
+    "valuesAccent": "arah perjalanan.",
+    "heroImagePath": "https://images.unsplash.com/photo-1793870687394-015f94330e56?auto=format&fit=crop&w=2400&q=85",
+    "heroImageAlt": "Foto sementara untuk header PPBD",
+    "heroOverlay": "cinematic",
+    "heroImageCredit": "Milin John / Unsplash — Temple on misty mountain",
+    "historyLabel": "OUR HISTORY / 02",
+    "historyTitle": "Sejak 2 Februari 1977.",
+    "historyText": "PPBD resmi berdiri pada 2 Februari 1977. Organisasi ini lahir dari tekad para pemuda Buddhis yang aktif mengikuti kebaktian di Vihara Dharmakirti untuk menghimpun pemuda Buddhis di Palembang dan mendukung aktivitas vihara.",
+    "historyDetail": "Pada periode pertama 1977–1978, Darwis Hidayat dipercaya memimpin PPBD. Sejak awal, PPBD bergerak dalam bidang kepemudaan, sosial, kerohanian, olahraga, dan kesenian.",
+    "purposeLabel": "OUR PURPOSE / 03",
+    "purposeTitle": "Ruang untuk bertumbuh",
+    "purposeAccent": "dan memberi manfaat.",
+    "logoLabel": "THE EMBLEM / 04",
+    "logoTitle": "Makna di balik",
+    "logoAccent": "lambang PPBD.",
+    "logoIntro": "Setiap unsur dalam lambang PPBD memiliki makna yang menggambarkan nilai, identitas, dan cita-cita organisasi.",
+    "sourceNote": "Konten sejarah, visi-misi, tujuan, dan makna lambang dirangkum dari arsip situs PPBD Palembang. Informasi historis ini dapat diperbarui apabila terdapat dokumen resmi yang lebih baru."
+  },
+  "values": [
+    {
+      "name": "Saddha",
+      "description": "Keyakinan yang tumbuh melalui pemahaman.",
+      "icon": "heart-handshake"
+    },
+    {
+      "name": "Sila",
+      "description": "Menjaga perilaku dan tanggung jawab.",
+      "icon": "shield-check"
+    },
+    {
+      "name": "Metta",
+      "description": "Mengembangkan cinta kasih dan kepedulian.",
+      "icon": "heart"
+    },
+    {
+      "name": "Panna",
+      "description": "Melatih kebijaksanaan dalam bertindak.",
+      "icon": "lightbulb"
+    }
+  ],
+  "history": {
+    "founded": "2 Februari 1977",
+    "firstChair": "D. Darwis Hidayat",
+    "firstTerm": "1977–1978"
+  },
+  "purposes": [
+    "Menghimpun dan mengoordinasikan potensi generasi muda Buddhis di lingkungan Vihara Dharmakirti agar tekun membina diri serta aktif membantu pengembangan Buddha Dhamma.",
+    "Mempelajari persamaan-persamaan yang ada di dalam semua sekte agama Buddha dan menjiwai wawasan Buddhayana.",
+    "Menghidupi jiwa Sumpah Pemuda.",
+    "Mempererat tali persaudaraan antar pemuda-pemudi."
+  ],
+  "logoMeanings": [
+    {
+      "number": "01",
+      "title": "Lima kelopak bunga melati biru",
+      "description": "Bunga melati dipandang suci dan kerap digunakan dalam upacara keagamaan. Warna biru melambangkan kesucian, keagungan, dan cita-cita (bakti). Lima kelopak melambangkan Pancasila sebagai falsafah Negara Republik Indonesia.",
+      "icon": "flower-2"
+    },
+    {
+      "number": "02",
+      "title": "Stupa Borobudur berwarna oranye",
+      "description": "Stupa Borobudur melukiskan lambang Agama Buddha di Indonesia dan persenyawaan Mahayana, Hinayana, serta kebudayaan Indonesia. Warna oranye melambangkan semangat atau kegigihan dalam mencapai cita-cita.",
+      "icon": "landmark"
+    },
+    {
+      "number": "03",
+      "title": "Huruf PPBD berwarna merah",
+      "description": "Warna merah dan putih melambangkan Sang Saka Merah Putih dan semangat generasi penerus bangsa. Warna merah juga melambangkan tujuan PPBD yang berdasarkan cinta kasih.",
+      "icon": "heart"
+    },
+    {
+      "number": "04",
+      "title": "Warna dasar kuning",
+      "description": "Melambangkan kemaharajaan Sriwijaya yang dahulu bertahta di Palembang, sekaligus kebijaksanaan dan keluhuran budi dalam mencapai cita-cita.",
+      "icon": "sun"
+    }
+  ]
+}

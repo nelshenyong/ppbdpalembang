@@ -1,0 +1,3 @@
+Tambahkan foto hero utama PPBD ke folder ini dengan nama hero-ppbd.jpg.
+Rekomendasi: landscape 16:9 atau 2:1, minimal 1600x900 px, foto kegiatan/komunitas dengan ruang kosong di sisi kiri untuk judul. Hindari teks/logo tertanam.
+Path diatur dari data/home.json -> page.heroImagePath.

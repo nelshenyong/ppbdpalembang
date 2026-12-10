@@ -1,0 +1,44 @@
+{
+  "news": [
+    {
+      "category": "ORGANISASI",
+      "title": "Kabar dan Informasi PPBD",
+      "excerpt": "Ruang untuk membagikan informasi, pengumuman, dan perkembangan organisasi.",
+      "date": "Pembaruan organisasi",
+      "image": "",
+      "imageAlt": "Kabar dan Informasi PPBD"
+    },
+    {
+      "category": "KEGIATAN",
+      "title": "Cerita dari Kegiatan",
+      "excerpt": "Dokumentasikan proses, pengalaman, dan momen kebersamaan anggota.",
+      "date": "Dokumentasi",
+      "image": "",
+      "imageAlt": "Cerita dari Kegiatan"
+    },
+    {
+      "category": "DHAMMA",
+      "title": "Belajar dan Bertumbuh",
+      "excerpt": "Konten edukasi dan refleksi Dhamma untuk pemuda Buddhis.",
+      "date": "Literasi Dhamma",
+      "image": "",
+      "imageAlt": "Belajar dan Bertumbuh"
+    }
+  ],
+  "page": {
+    "eyebrow": "05 / STORIES & ARCHIVE",
+    "titleLine1": "Our moments.",
+    "titleAccent": "Our stories.",
+    "lead": "Merekam perjalanan, membagikan cerita, dan menjaga ingatan kolektif keluarga PPBD.",
+    "sectionLabel": "LATEST UPDATES",
+    "sectionTitle": "Kabar dari",
+    "sectionAccent": "keluarga PPBD.",
+    "sectionDescription": "Berita dan dokumentasi ditampilkan berdasarkan data publikasi yang dikelola melalui JSON.",
+    "archiveTitle": "PPBD DIGITAL ARCHIVE",
+    "archiveDescription": "Arsip foto, video, poster, dan publikasi lintas periode menjadi bagian dari dokumentasi organisasi.",
+    "heroImagePath": "https://images.unsplash.com/photo-1781002621427-01fb0ea7c3b6?auto=format&fit=crop&w=2400&q=85",
+    "heroImageAlt": "Foto sementara untuk header PPBD",
+    "heroOverlay": "cinematic",
+    "heroImageCredit": "Rowan Heuvel / Unsplash — Stupa pathway at Mendut"
+  }
+}

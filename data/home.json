@@ -1,0 +1,71 @@
+{
+  "page": {
+    "eyebrow": "PERSAUDARAAN PEMUDA BUDDHIS DHARMAKIRTI",
+    "titleLine1": "Bertumbuh bersama.",
+    "titleAccent": "Berkarya untuk sesama.",
+    "lead": "Ruang bagi pemuda Buddhis untuk membangun persaudaraan, mengembangkan potensi, dan menghidupkan nilai-nilai Dhamma dalam tindakan nyata.",
+    "primaryButton": "Kenali PPBD",
+    "secondaryButton": "Jelajahi kegiatan",
+    "heroStamp": "PALEMBANG / PPBD",
+    "heroMetaLeft": "SERVE TO BE PERFECT, BE PERFECT TO SERVE",
+    "heroMetaRight": "DHARMAKIRTI PALEMBANG",
+    "introLabel": "SIAPA KAMI",
+    "introTitle": "Lebih dari sebuah organisasi.",
+    "introAccent": "Sebuah ruang persaudaraan.",
+    "introDescription": "PPBD menjadi wadah bagi pemuda Buddhis untuk belajar, melayani, berkolaborasi, dan bertumbuh bersama. Kami percaya generasi muda dapat membawa nilai Dhamma ke dalam kehidupan sehari-hari melalui karya dan tindakan.",
+    "introLink": "Tentang PPBD",
+    "highlightsLabel": "JELAJAHI PPBD",
+    "highlightsTitle": "Bergerak dalam",
+    "highlightsAccent": "berbagai ruang.",
+    "highlightsDescription": "Temukan kegiatan, bidang pengembangan, dan ruang belajar yang ada di keluarga PPBD.",
+    "quoteLabel": "PPBD IN ONE SENTENCE",
+    "quote": "“Bersama mengembangkan potensi, berlandaskan nilai-nilai Dhamma.”",
+    "quoteButton": "Terhubung dengan kami",
+    "heroImagePath": "https://images.unsplash.com/photo-1704448041393-4334e666987d?auto=format&fit=crop&w=2400&q=85",
+    "heroImageAlt": "Foto sementara untuk header PPBD",
+    "heroOverlay": "cinematic",
+    "reflectionLabel": "REFLEKSI PERSAUDARAAN",
+    "reflectionTitle": "Nilai baik tumbuh melalui tindakan.",
+    "heroImageCredit": "Leon Beckert / Unsplash — Borobudur and misty mountains"
+  },
+  "highlights": [
+    {
+      "number": "01 / PEOPLE",
+      "title": "Organisasi",
+      "description": "Kenali struktur dan bidang kepengurusan.",
+      "icon": "users-round",
+      "path": "../organization/",
+      "className": "blue-card"
+    },
+    {
+      "number": "02 / ACTION",
+      "title": "Program & Kegiatan",
+      "description": "Lihat agenda dan perjalanan kegiatan PPBD.",
+      "icon": "calendar-heart",
+      "path": "../programs/",
+      "className": "yellow-card"
+    },
+    {
+      "number": "03 / LEARNING",
+      "title": "Dhamma Center",
+      "description": "Ruang literasi, refleksi, dan pembelajaran.",
+      "icon": "book-open-check",
+      "path": "../dhamma/",
+      "className": "red-card"
+    }
+  ],
+  "reflections": [
+    {
+      "text": "Persaudaraan bukan hanya tentang berkumpul, tetapi tentang saling mendukung untuk bertumbuh.",
+      "source": "Refleksi PPBD"
+    },
+    {
+      "text": "Dhamma menjadi bermakna ketika nilai-nilainya hadir dalam ucapan, tindakan, dan cara kita memperlakukan sesama.",
+      "source": "Refleksi PPBD"
+    },
+    {
+      "text": "Setiap orang memiliki ruang untuk belajar, berkontribusi, dan membawa manfaat bagi lingkungan.",
+      "source": "Refleksi PPBD"
+    }
+  ]
+}

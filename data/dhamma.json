@@ -1,0 +1,45 @@
+{
+  "quote": "Dhamma tidak hanya dipelajari, tetapi juga dipraktikkan dalam kehidupan.",
+  "source": "Refleksi PPBD · bukan kutipan langsung dari sutta",
+  "page": {
+    "eyebrow": "04 / LEARN & REFLECT",
+    "titleLine1": "Pause. Learn.",
+    "titleAccent": "Practice.",
+    "lead": "Ruang untuk mengenal ajaran Buddha, memperluas wawasan, dan membawa nilai Dhamma ke dalam kehidupan.",
+    "featureLabel": "REFLECTION OF THE DAY",
+    "categoriesLabel": "LEARNING CATEGORIES",
+    "categoriesTitle": "Jelajahi ruang",
+    "categoriesAccent": "pembelajaran.",
+    "categoriesDescription": "Materi edukasi perlu merujuk pada sumber yang jelas dan disampaikan secara bertanggung jawab.",
+    "heroImagePath": "https://images.unsplash.com/photo-1758391792889-1210746af208?auto=format&fit=crop&w=2400&q=85",
+    "heroImageAlt": "Foto sementara untuk header PPBD",
+    "heroOverlay": "cinematic",
+    "heroImageCredit": "Shan A. Rajpoot / Unsplash — Buddhist temple interior"
+  },
+  "topics": [
+    {
+      "number": "01",
+      "title": "Buddhist Basics",
+      "description": "Pengenalan dasar ajaran Buddha.",
+      "icon": "book-open"
+    },
+    {
+      "number": "02",
+      "title": "Dhamma Articles",
+      "description": "Artikel dan pembahasan tematik.",
+      "icon": "file-text"
+    },
+    {
+      "number": "03",
+      "title": "History & Figures",
+      "description": "Sejarah dan tokoh Buddhis.",
+      "icon": "landmark"
+    },
+    {
+      "number": "04",
+      "title": "Glossary",
+      "description": "Glosarium istilah Buddhis.",
+      "icon": "languages"
+    }
+  ]
+}
