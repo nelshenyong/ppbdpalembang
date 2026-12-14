@@ -71,6 +71,16 @@
     "caption": "PERSAUDARAAN PEMUDA BUDDHIS DHARMAKIRTI",
     "enabled": true
   },
+  "idleScreen": {
+    "enabled": true,
+    "delaySeconds": 5,
+    "ariaLabel": "Tampilan jam PPBD",
+    "brandLabel": "PERSAUDARAAN PEMUDA BUDDHIS DHARMAKIRTI",
+    "label": "SEJENAK BERSAMA METTA",
+    "tagline": "Bertumbuh dalam Dhamma, berkarya dalam persaudaraan.",
+    "locale": "id-ID",
+    "resumeLabel": "Sentuh layar untuk kembali"
+  },
   "shared": {
     "navToggleLabel": "Buka menu",
     "backToTopLabel": "Kembali ke atas"

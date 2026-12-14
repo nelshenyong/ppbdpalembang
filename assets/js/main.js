@@ -144,8 +144,10 @@ function setupReflections(items){
   };
   const stop=()=>{if(timer)window.clearInterval(timer);timer=null;};
   const start=()=>{stop();if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=window.setInterval(()=>show(index+1),6500);};
-  prev?.addEventListener("click",()=>{show(index-1);start();});
-  next?.addEventListener("click",()=>{show(index+1);start();});
+  stage?.addEventListener("click",event=>{
+    if(event.target.closest("#reflectionPrev")){show(index-1);start();}
+    if(event.target.closest("#reflectionNext")){show(index+1);start();}
+  });
   stage?.addEventListener("mouseenter",stop);
   stage?.addEventListener("mouseleave",start);
   stage?.addEventListener("focusin",stop);
@@ -229,10 +231,13 @@ function renderEvents(data){
     setupMotion(); refreshIcons();
   };
   render("all");
-  $$("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
-    $$("[data-filter]").forEach(el=>el.classList.remove("active"));
-    button.classList.add("active"); render(button.dataset.filter);
-  }));
+  const filters=$("[data-filter]")?.parentElement;
+  filters?.addEventListener("click",event=>{
+    const button=event.target.closest("[data-filter]");
+    if(!button)return;
+    filters.querySelectorAll("[data-filter]").forEach(el=>{el.classList.remove("active");el.setAttribute("tone","clear");});
+    button.classList.add("active");button.setAttribute("tone","tinted");render(button.dataset.filter);
+  });
 }
 function renderDhamma(data){
   fillPage("dhammaPage",data.page||{});
@@ -286,6 +291,123 @@ function setupLoader(config){
   document.body.classList.add("is-loading");
   const hide=()=>setTimeout(()=>{overlay.classList.add("is-hidden");document.body.classList.remove("is-loading");setTimeout(()=>overlay.remove(),650)},350);
   if(document.readyState==="complete") hide(); else window.addEventListener("load",hide,{once:true});
+}
+function setupIdleClock(config={},site={},dhammaPromise=Promise.resolve(null)){
+  if(config.enabled===false) return;
+  const delaySeconds=Math.max(1,Number(config.delaySeconds)||5);
+  const brand=site.brand||{};
+  const tagline=config.tagline||site.footer?.brandLine||"Bertumbuh dalam Dhamma, berkarya dalam persaudaraan.";
+  const logo=$("[data-logo]")?.src||`${ROOT_PATH}${brand.logoPath||"assets/images/logo-ppbd.webp"}`;
+  const screen=document.createElement("section");
+  screen.className="idle-aod";
+  screen.setAttribute("role","dialog");
+  screen.setAttribute("aria-modal","true");
+  screen.setAttribute("aria-label",config.ariaLabel||"Tampilan jam PPBD");
+  screen.setAttribute("aria-hidden","true");
+  screen.inert=true;
+  screen.innerHTML=`
+    <div class="idle-aod__top">
+      <div class="idle-aod__identity"><img src="${safe(logo)}" alt=""><span>${safe(config.brandLabel||brand.name||"PPBD PALEMBANG")}</span></div>
+      <span class="idle-aod__label">${safe(config.label||"SEJENAK BERSAMA METTA")}</span>
+    </div>
+    <div class="idle-aod__main">
+      <div class="idle-aod__timegroup">
+        <time class="idle-aod__time" data-idle-time></time>
+        <p class="idle-aod__date" data-idle-date></p>
+        <p class="idle-aod__tagline">${safe(tagline)}</p>
+      </div>
+      <div class="idle-aod__emblem"><span></span><img src="${safe(logo)}" alt=""></div>
+    </div>
+    <div class="idle-aod__bottom">
+      <div class="idle-aod__status"><i></i><p class="idle-aod__dhamma" data-idle-dhamma></p></div>
+      <lg-button class="idle-aod__resume" type="button" tone="clear" radius="capsule" refraction="4" bezel="0.65" curvature="3" chroma="0.04" specular="0.4" specular-width="1.4">${safe(config.resumeLabel||"Sentuh layar untuk kembali")}</lg-button>
+    </div>`;
+  document.body.append(screen);
+
+  // Decode both logo copies before revealing the AOD to avoid a partial first paint.
+  const logosReady=Promise.all([...screen.querySelectorAll("img")].map(img=>{
+    img.decoding="async";
+    return typeof img.decode==="function"?img.decode().catch(()=>{}):Promise.resolve();
+  }));
+
+  const timeNode=$("[data-idle-time]",screen);
+  const dateNode=$("[data-idle-date]",screen);
+  const dhammaNode=$("[data-idle-dhamma]",screen);
+  const resumeButton=$(".idle-aod__resume",screen);
+  const pageNodes=[...document.body.children].filter(node=>node!==screen);
+  const previousInert=new Map(pageNodes.map(node=>[node,node.inert]));
+  let timer=0,clockTimer=0,reflectionTimer=0,lastFocused=null,isVisible=false,reflections=[],reflectionIndex=-1;
+
+  const updateClock=()=>{
+    const now=new Date();
+    const parts=new Intl.DateTimeFormat(config.locale||"id-ID",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(now);
+    timeNode.textContent=`${parts.find(part=>part.type==="hour")?.value||"00"}:${parts.find(part=>part.type==="minute")?.value||"00"}`;
+    dateNode.textContent=new Intl.DateTimeFormat(config.locale||"id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+    timeNode.dateTime=now.toISOString();
+  };
+  const clearIdleTimer=()=>{window.clearTimeout(timer);timer=0;};
+  const showNextReflection=()=>{
+    if(!isVisible||!reflections.length) return;
+    reflectionIndex=(reflectionIndex+1)%reflections.length;
+    dhammaNode.classList.add("is-changing");
+    window.setTimeout(()=>{
+      if(!isVisible) return;
+      dhammaNode.textContent=reflections[reflectionIndex];
+      dhammaNode.classList.remove("is-changing");
+    },220);
+  };
+  const armIdleTimer=()=>{
+    clearIdleTimer();
+    if(!document.hidden&&!isVisible) timer=window.setTimeout(showScreen,delaySeconds*1000);
+  };
+  const showScreen=()=>{
+    if(isVisible||document.hidden) return;
+    isVisible=true;
+    lastFocused=document.activeElement;
+    pageNodes.forEach(node=>{node.inert=true;});
+    screen.inert=false;
+    screen.setAttribute("aria-hidden","false");
+    logosReady.then(()=>requestAnimationFrame(()=>{if(isVisible) screen.classList.add("is-visible");}));
+    updateClock();
+    clockTimer=window.setInterval(updateClock,15000);
+    dhammaPromise.then(data=>{
+      if(!isVisible) return;
+      reflections=(Array.isArray(data?.reflections)?data.reflections:[]).filter(text=>typeof text==="string"&&text.trim());
+      if(!reflections.length&&data?.quote) reflections=[data.quote];
+      showNextReflection();
+      if(reflections.length>1) reflectionTimer=window.setInterval(showNextReflection,9000);
+    });
+    $(".lg-button__el",resumeButton)?.focus({preventScroll:true});
+  };
+  const hideScreen=()=>{
+    if(!isVisible) return;
+    isVisible=false;
+    screen.classList.remove("is-visible");
+    screen.setAttribute("aria-hidden","true");
+    screen.inert=true;
+    window.clearInterval(clockTimer);clockTimer=0;
+    window.clearInterval(reflectionTimer);reflectionTimer=0;
+    pageNodes.forEach(node=>{node.inert=previousInert.get(node)||false;});
+    if(lastFocused?.isConnected&&typeof lastFocused.focus==="function") lastFocused.focus({preventScroll:true});
+    lastFocused=null;
+    armIdleTimer();
+  };
+  const onActivity=()=>{
+    if(isVisible) hideScreen();
+    else armIdleTimer();
+  };
+  const onVisibilityChange=()=>{
+    clearIdleTimer();
+    if(document.hidden){hideScreen();return;}
+    armIdleTimer();
+  };
+
+  ["pointerdown","pointermove","keydown","wheel","touchstart","scroll"].forEach(type=>{
+    window.addEventListener(type,onActivity,{passive:type!=="keydown",capture:type==="scroll"});
+  });
+  resumeButton.addEventListener("click",hideScreen);
+  document.addEventListener("visibilitychange",onVisibilityChange);
+  armIdleTimer();
 }
 function setupParallax(){
   const targets=[
@@ -368,7 +490,7 @@ function setupMotion(){
   }else $$(".reveal").forEach(el=>el.classList.add("is-visible"));
   if(!$(".reading-progress")){
     const progress=document.createElement("div");progress.className="reading-progress";document.body.append(progress);
-    const top=document.createElement("button");top.className="back-top";top.setAttribute("aria-label","Kembali ke atas");top.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';document.body.append(top);
+    const top=document.createElement("lg-button");top.className="back-top";top.setAttribute("aria-label","Kembali ke atas");top.setAttribute("tone","tinted");top.setAttribute("radius","capsule");top.setAttribute("refraction","4");top.setAttribute("bezel","0.8");top.setAttribute("curvature","3");top.setAttribute("chroma","0.05");top.setAttribute("specular","0.45");top.setAttribute("specular-width","1.5");top.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';document.body.append(top);
     top.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
     const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";top.classList.toggle("visible",scrollY>500);};
     window.addEventListener("scroll",update,{passive:true});update();
@@ -378,13 +500,80 @@ function setupMotion(){
     el.classList.remove("has-ripple");void el.offsetWidth;el.classList.add("has-ripple");
   }));
 }
+async function setupLiquidGlass(){
+  await import("./liquidglass/components.js");
+  document.documentElement.style.setProperty("--lg-accent","var(--blue)");
+  document.documentElement.style.setProperty("--lg-on-glass","#fffdf2");
+  document.documentElement.style.setProperty("--lg-text","var(--ink)");
+  document.documentElement.style.setProperty("--lg-tint-strong","rgba(255,253,242,.76)");
+  const upgradeToGlassButton=element=>{
+    const host=document.createElement("lg-button");
+    [...element.attributes].forEach(attribute=>host.setAttribute(attribute.name,attribute.value));
+    if(element.matches("a.btn"))host.style.setProperty("background","transparent","important");
+    const photoHeroButton=element.classList.contains("btn-blue")&&element.closest(".home-hero.has-hero-photo");
+    if(!host.hasAttribute("tone")){
+      const tone=element.classList.contains("nav-link")?"clear":
+        element.classList.contains("filter")?(element.classList.contains("active")?"tinted":"clear"):
+        element.closest(".footer-socials")?"clear":
+        element.classList.contains("btn-light")||photoHeroButton?"light":"tinted";
+      host.setAttribute("tone",tone);
+    }
+    if(photoHeroButton){
+      host.style.setProperty("--lg-on-glass","#1c2230");
+      host.style.setProperty("--lg-text","#1c2230");
+      host.style.setProperty("--lg-tint-strong","rgba(245,223,120,.82)");
+    }else if(element.classList.contains("btn-light")){
+      host.style.setProperty("--lg-text","#242321");
+      host.style.setProperty("--lg-tint-strong","rgba(197,161,91,.78)");
+    }else if(element.classList.contains("btn-blue")){
+      host.style.setProperty("--lg-on-glass","#fffdf2");
+      host.style.setProperty("--lg-accent","#172b70");
+    }
+    host.setAttribute("radius","capsule");
+    host.setAttribute("refraction",element.classList.contains("nav-link")?"6":"5");
+    host.setAttribute("bezel",element.classList.contains("nav-link")?"0.45":"0.65");
+    host.setAttribute("curvature","3");
+    host.setAttribute("chroma","0.06");
+    host.setAttribute("specular","0.45");
+    host.setAttribute("specular-width","1.5");
+    host.append(...element.childNodes);
+    element.replaceWith(host);
+    const control=host.querySelector(".lg-button__el");
+    [...host.attributes].filter(attribute=>attribute.name.startsWith("aria-")&&attribute.name!=="aria-label")
+      .forEach(attribute=>control?.setAttribute(attribute.name,attribute.value));
+    ["target","rel","download"].forEach(name=>{if(host.hasAttribute(name))control?.setAttribute(name,host.getAttribute(name));});
+    return host;
+  };
+  $$("button,a.btn,.nav-link,.footer-socials a").forEach(upgradeToGlassButton);
+  const {createGlass}=await import("./liquidglass/liquid-glass.js");
+  window.PPBDGlassElement=(element,options={})=>{
+    if(!element||element.dataset.liquidGlassReady)return;
+    const rect=element.getBoundingClientRect();
+    if(!rect.width||!rect.height)return;
+    const radiusValue=getComputedStyle(element).borderTopLeftRadius||"";
+    const parsed=parseFloat(radiusValue);
+    const rawRadius=Number.isFinite(parsed)?(radiusValue.includes("%")?Math.min(rect.width,rect.height)*parsed/100:parsed):Math.min(rect.width,rect.height)/2;
+    const radius=Math.max(0,Math.min(rawRadius,rect.width/2,rect.height/2));
+    const navControl=element.matches(".nav-link,.nav-home-logo");
+    const glassSurface=navControl||element.matches(".back-top");
+    const glass=createGlass(element,{fit:true,radius,refraction:navControl?8:element.matches(".back-top")?5:3,bezel:glassSurface?0.55:0.24,curvature:4,chroma:0,specular:glassSurface?0.3:0.16,specularWidth:1,...(glassSurface?{mode:"backdrop",fallback:"blur(12px) saturate(1.35)"}:{}),...options});
+    element.dataset.liquidGlassReady="true";
+    return glass;
+  };
+  const selector=".nav-home-logo";
+  $$(selector).forEach(element=>{
+    try{
+      window.PPBDGlassElement(element);
+    }catch(error){console.warn("Liquid Glass tidak dapat dipasang pada elemen:",element,error);}
+  });
+}
 async function init(){
   try{
     const site=await loadJSON("site.json");
     const pageKey=({beranda:"home",tentang:"about",organisasi:"organization",program:"programs",dhamma:"dhamma",media:"media",kontak:"contact"})[PAGE]||"home";
     const {loader,motion}=applyShared(site,pageKey);
     const toggle=$(".nav-toggle"),nav=$("[data-site-nav]");
-    if(toggle&&nav) toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
+    if(toggle&&nav) toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));$(".lg-button__el",toggle)?.setAttribute("aria-expanded",String(open));});
     const glassNav=$("[data-site-header]");
     const updateGlassNav=()=>glassNav?.classList.toggle("is-scrolled",window.scrollY>36);
     window.addEventListener("scroll",updateGlassNav,{passive:true});updateGlassNav();
@@ -401,7 +590,8 @@ async function init(){
       if(PAGE==="kontak") renderContact(data);
       requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector("[data-page-hero]")?.classList.add("hero-ready")));
     }
-    setupIcons();setupMotion();setupParallax();setupHeroParallax(motion);setupLoader(loader);
+    await setupLiquidGlass();
+    setupIcons();setupMotion();setupParallax();setupHeroParallax(motion);setupLoader(loader);setupIdleClock(site.idleScreen,site,loadJSON(PAGE_FILES.dhamma).catch(()=>null));
   }catch(error){
     console.error("PPBD website data error:",error);
     $(".page-loader")?.remove();
