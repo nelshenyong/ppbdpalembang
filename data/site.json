@@ -4,7 +4,7 @@
     "fullName": "Persaudaraan Pemuda Buddhis Dharmakirti",
     "logoPath": "assets/images/logo-ppbd.webp",
     "logoAlt": "Logo resmi PPBD Palembang",
-    "homePath": "home/"
+    "homePath": "index.html"
   },
   "theme": {
     "paper": "#F3EFE6",
@@ -22,7 +22,7 @@
   "navigation": [
     {
       "label": "Beranda",
-      "path": "home/",
+      "path": "index.html",
       "icon": "house",
       "key": "home"
     },
@@ -69,7 +69,6 @@
   },
   "loader": {
     "caption": "PERSAUDARAAN PEMUDA BUDDHIS DHARMAKIRTI",
-    "duration": 430,
     "enabled": true
   },
   "shared": {
@@ -78,32 +77,39 @@
   },
   "pages": {
     "home": {
-      "title": "Beranda | PPBD Palembang",
-      "description": "Website resmi Persaudaraan Pemuda Buddhis Dharmakirti Palembang."
+      "title": "PPBD Palembang | Pemuda Buddhis Dharmakirti",
+      "description": "Website resmi Persaudaraan Pemuda Buddhis Dharmakirti Palembang. Kenali organisasi, program pemuda Buddhis, kegiatan Dhamma, berita, dan cara bergabung.",
+      "keywords": "PPBD Palembang, pemuda Buddhis Palembang, Persaudaraan Pemuda Buddhis Dharmakirti, organisasi Buddhis, kegiatan Buddhis Palembang"
     },
     "about": {
-      "title": "Tentang PPBD | PPBD Palembang",
-      "description": "Profil, sejarah, visi, misi, dan nilai Persaudaraan Pemuda Buddhis Dharmakirti."
+      "title": "Tentang PPBD | Pemuda Buddhis Dharmakirti Palembang",
+      "description": "Kenali profil, sejarah, visi, misi, dan nilai Persaudaraan Pemuda Buddhis Dharmakirti Palembang.",
+      "keywords": "tentang PPBD, sejarah PPBD, pemuda Buddhis Palembang, visi misi PPBD, Dharmakirti"
     },
     "organization": {
-      "title": "Organisasi | PPBD Palembang",
-      "description": "Struktur kepengurusan dan bidang PPBD Palembang."
+      "title": "Organisasi PPBD | Kepengurusan Pemuda Buddhis Palembang",
+      "description": "Lihat struktur organisasi, kepengurusan, dan bidang Persaudaraan Pemuda Buddhis Dharmakirti Palembang.",
+      "keywords": "organisasi PPBD, kepengurusan PPBD, struktur pemuda Buddhis, organisasi Buddhis Palembang"
     },
     "programs": {
       "title": "Program & Kegiatan | PPBD Palembang",
-      "description": "Program kerja, agenda, dan kegiatan PPBD Palembang."
+      "description": "Temukan program kerja, agenda, dan kegiatan Persaudaraan Pemuda Buddhis Dharmakirti Palembang.",
+      "keywords": "program PPBD, kegiatan Buddhis Palembang, agenda pemuda Buddhis, acara Buddhis Palembang"
     },
     "dhamma": {
       "title": "Dhamma Center | PPBD Palembang",
-      "description": "Pusat literasi dan refleksi Dhamma untuk pemuda Buddhis."
+      "description": "Baca refleksi, materi, dan konten literasi Dhamma untuk pemuda Buddhis dari PPBD Palembang.",
+      "keywords": "Dhamma, literasi Dhamma, Buddhisme, refleksi Buddhis, pemuda Buddhis"
     },
     "media": {
-      "title": "Media Center | PPBD Palembang",
-      "description": "Berita, dokumentasi foto, video, dan publikasi PPBD."
+      "title": "Media dan Berita | PPBD Palembang",
+      "description": "Jelajahi berita, dokumentasi foto, video, dan publikasi kegiatan PPBD Palembang.",
+      "keywords": "berita PPBD, media PPBD, foto kegiatan Buddhis, publikasi pemuda Buddhis"
     },
     "contact": {
       "title": "Kontak PPBD | PPBD Palembang",
-      "description": "Hubungi dan berkolaborasi dengan PPBD Palembang."
+      "description": "Hubungi Persaudaraan Pemuda Buddhis Dharmakirti Palembang untuk informasi, kolaborasi, dan kegiatan.",
+      "keywords": "kontak PPBD, hubungi PPBD Palembang, kolaborasi pemuda Buddhis"
     }
   },
   "glass": {

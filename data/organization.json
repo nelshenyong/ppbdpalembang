@@ -48,12 +48,12 @@
     "divisionLabel": "SUSUNAN PENGURUS SAAT INI",
     "divisionTitle": "Koordinator bidang",
     "divisionAccent": "& penanggung jawab.",
-    "heroImagePath": "https://images.unsplash.com/photo-1768306661640-c3310c74e7ae?auto=format&fit=crop&w=2400&q=85",
+    "heroImagePath": "../assets/images/heroes/organization-hero.webp",
     "heroImageAlt": "Foto sementara untuk header PPBD",
     "heroOverlay": "cinematic",
     "historyLabel": "OUR JOURNEY",
     "historyTitle": "Riwayat Ketua Umum",
-    "historyDescription": "Riwayat Ketua Umum dari periode sebelumnya. Nama dan periode akan ditampilkan setelah data historis terverifikasi.",
+    "historyDescription": "Daftar Ketua Umum PPBD Palembang dari Angkatan I hingga XXVI. Ketua aktif Angkatan XXVII adalah Upa. Piyadasa Zebe Khemako Vijito.",
     "heroImageCredit": "Alba Calbetó / Unsplash — Community gathering"
   },
   "currentTerm": {
@@ -105,6 +105,137 @@
       }
     ]
   },
-  "formerPresidents": [],
+  "formerPresidents": [
+    {
+      "period": "XXVI",
+      "servicePeriod": "2024-2026",
+      "name": "Roni Fernando"
+    },
+    {
+      "period": "XXV",
+      "servicePeriod": "2022-2024",
+      "name": "Roberto Nicholas Chandra"
+    },
+    {
+      "period": "XXIV",
+      "servicePeriod": "2020-2022",
+      "name": "Roberto Nicholas Chandra"
+    },
+    {
+      "period": "XXIII",
+      "servicePeriod": "2018-2020",
+      "name": "Raveli Finolius"
+    },
+    {
+      "period": "XXII",
+      "servicePeriod": "2016-2018",
+      "name": "Hadi Bryant"
+    },
+    {
+      "period": "XXI",
+      "servicePeriod": "2014-2016",
+      "name": "Hadi Bryant"
+    },
+    {
+      "period": "XX",
+      "servicePeriod": "2012-2014",
+      "name": "Andre Hawari"
+    },
+    {
+      "period": "XIX",
+      "servicePeriod": "2010-2012",
+      "name": "Hendra Kurniawan"
+    },
+    {
+      "period": "XVIII",
+      "servicePeriod": "2008-2010",
+      "name": "Erwin Husin"
+    },
+    {
+      "period": "XVII",
+      "servicePeriod": "2006-2008",
+      "name": "Agustian"
+    },
+    {
+      "period": "XVI",
+      "servicePeriod": "2004-2006",
+      "name": "Agustian"
+    },
+    {
+      "period": "XV",
+      "servicePeriod": "2002-2004",
+      "name": "Heriyanto"
+    },
+    {
+      "period": "XIV",
+      "servicePeriod": "2000-2002",
+      "name": "Hanping"
+    },
+    {
+      "period": "XIII",
+      "servicePeriod": "1998-2000",
+      "name": "Suryani"
+    },
+    {
+      "period": "XII",
+      "servicePeriod": "1996-1998",
+      "name": "Ideham Pendi"
+    },
+    {
+      "period": "XI",
+      "servicePeriod": "1994-1996",
+      "name": "Dewi Sri"
+    },
+    {
+      "period": "X",
+      "servicePeriod": "1992-1994",
+      "name": "Hasan Effendi"
+    },
+    {
+      "period": "IX",
+      "servicePeriod": "1990-1992",
+      "name": "Taruna"
+    },
+    {
+      "period": "VIII",
+      "servicePeriod": "1988-1990",
+      "name": "Tono Alamsyah"
+    },
+    {
+      "period": "VII",
+      "servicePeriod": "1986-1988",
+      "name": "Cunda Wiria"
+    },
+    {
+      "period": "VI",
+      "servicePeriod": "1984-1986",
+      "name": "Sanjaya D."
+    },
+    {
+      "period": "V",
+      "servicePeriod": "1982-1984",
+      "name": "Padma Sutta"
+    },
+    {
+      "period": "IV",
+      "servicePeriod": "1980-1982",
+      "name": "Tono Alamsyah"
+    },
+    {
+      "period": "III",
+      "servicePeriod": "1979-1980",
+      "name": "Canto"
+    },
+    {
+      "period": "II",
+      "servicePeriod": "1978-1979",
+      "name": "Sanjaya D."
+    },
+    {
+      "period": "I",
+      "servicePeriod": "1977-1978",
+      "name": "Darwis Hidayat"
+    }
+  ],
   "historyEmptyMessage": "Data ketua umum periode sebelumnya belum tersedia. Bagian ini siap diisi setelah daftar nama dan periode dikonfirmasi."
 }

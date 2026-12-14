@@ -7,12 +7,12 @@ echo       PPBD PALEMBANG - LOCAL PREVIEW
 echo ==========================================
 echo.
 echo Website akan dibuka di:
-echo http://localhost:8000/home/
+echo http://localhost:8000/
 echo.
 echo Biarkan jendela ini tetap terbuka selama preview.
 echo Tekan CTRL+C untuk menghentikan server.
 echo.
-start "" http://localhost:8000/home/
+start "" http://localhost:8000/
 where py >nul 2>nul
 if %errorlevel%==0 (
   py -m http.server 8000

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ppbd.dharmakirti.or.id/sitemap.xml

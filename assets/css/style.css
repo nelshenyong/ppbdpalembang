@@ -2348,6 +2348,32 @@ html body .home-hero.cinematic-hero .hero-bottom{
   }
 }
 
+/* Give the first content section a rounded edge as it rises over each hero. */
+html body main>section.cinematic-hero+section:not(.home-quote) {
+  border-radius:48px 48px 0 0!important;
+}
+
+@media screen and (max-width:760px) {
+  html body main>section.cinematic-hero+section:not(.home-quote) {
+    border-radius:32px 32px 0 0!important;
+  }
+}
+
+/* Final contrast audit: keep small text readable on its actual surface. */
+html body main>section.dhamma-content .dhamma-feature .kicker {
+  color:#F6EBD0!important;
+  text-shadow:none!important;
+}
+
+html body main .deputy-card .roster-index {
+  color:#68512E!important;
+}
+
+html body main .history-fact small,
+html body main .source-note {
+  color:#514A40!important;
+}
+
 
 /* PPBD v31 — balanced mobile nav controls
    The logo and active navigation item now share one identical circular
@@ -3500,7 +3526,8 @@ html body main>section.about-story h2 {
    ========================================================== */
 @media screen and (max-width:760px) {
   html body header.topbar>nav[data-site-nav] {
-    position:relative!important;
+    /* Let the emblem use the navbar pill as its containing block. */
+    position:static!important;
     display:grid!important;
     grid-template-columns:repeat(7,minmax(0,1fr))!important;
     grid-template-rows:1fr!important;
@@ -3565,6 +3592,73 @@ html body main>section.about-story h2 {
     padding:0!important;
     object-fit:contain!important;
     object-position:50% 50%!important;
+    transform:none!important;
+  }
+}
+
+/* Keep the mobile emblem centered against the whole navbar, independent of
+   the nav grid's width and whichever route link is active. */
+@media screen and (max-width:760px) {
+  html body header.topbar[data-site-header] {
+    position:fixed!important;
+  }
+
+  html body header.topbar>nav[data-site-nav] {
+    position:static!important;
+  }
+
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo,
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo:link,
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo:visited,
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo.active,
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo:hover,
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo:active,
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo:focus,
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo:focus-visible {
+    position:relative!important;
+    grid-column:4!important;
+    grid-row:1!important;
+    display:grid!important;
+    place-items:center!important;
+    justify-self:center!important;
+    align-self:center!important;
+    left:auto!important;
+    top:auto!important;
+    right:auto!important;
+    bottom:auto!important;
+    width:46px!important;
+    min-width:46px!important;
+    max-width:46px!important;
+    height:46px!important;
+    min-height:46px!important;
+    max-height:46px!important;
+    margin:0!important;
+    padding:0!important;
+    border:1px solid rgba(255,255,255,.34)!important;
+    border-radius:50%!important;
+    background:rgba(255,255,255,.14)!important;
+    box-shadow:0 2px 10px rgba(0,0,0,.14)!important;
+    transform:none!important;
+    transition:none!important;
+    outline:0!important;
+    box-sizing:border-box!important;
+    overflow:hidden!important;
+  }
+
+  html body header.topbar>nav[data-site-nav]>.nav-home-logo img {
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    height:100%!important;
+    min-height:100%!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    object-fit:contain!important;
+    object-position:center!important;
     transform:none!important;
   }
 }

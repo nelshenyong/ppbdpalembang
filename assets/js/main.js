@@ -1,7 +1,8 @@
 /* PPBD global content controller
    All editable website content and shared assets are loaded from /data/*.json.
 */
-const PAGE = document.body.className.replace("page-","").toLowerCase();
+const PAGE = [...document.body.classList].find(name=>name.startsWith("page-"))?.slice(5).toLowerCase()||"";
+const ROOT_PATH = PAGE === "beranda" ? "" : "../";
 const PAGE_FILES = {
   beranda:"home.json", tentang:"about.json", organisasi:"organization.json",
   program:"events.json", dhamma:"dhamma.json", media:"news.json", kontak:"contact.json"
@@ -12,7 +13,7 @@ const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({
   "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 async function loadJSON(file){
-  const response=await fetch(`../data/${file}`);
+  const response=await fetch(`${ROOT_PATH}data/${file}`);
   if(!response.ok) throw new Error(`Tidak dapat memuat data/${file}`);
   return response.json();
 }
@@ -31,12 +32,12 @@ function applyTheme(theme={}){
 }
 function applyShared(site,pageKey){
   const brand=site.brand||{}, footer=site.footer||{}, loader=site.loader||{};
-  const base="../";
+  const base=ROOT_PATH;
   const logoPath=base+(brand.logoPath||"assets/images/logo-ppbd.webp");
   $$("[data-logo]").forEach(img=>{img.src=logoPath;img.alt=brand.logoAlt||"Logo PPBD"});
   $$("[data-brand-name]").forEach(el=>el.textContent=brand.name||"PPBD");
   $$("[data-brand-fullname]").forEach(el=>el.textContent=brand.fullName||"");
-  $$("[data-brand-link]").forEach(a=>a.href=base+(brand.homePath||"home/"));
+  $$("[data-brand-link]").forEach(a=>a.href=base+(brand.homePath||"index.html"));
   $$("[data-footer-brand]").forEach(el=>el.textContent=brand.name||"PPBD");
   $$("[data-footer-line]").forEach(el=>el.textContent=footer.brandLine||"");
   $$("[data-footer-copyright]").forEach(el=>el.textContent=footer.copyright||brand.name||"PPBD");
@@ -59,6 +60,8 @@ function applyShared(site,pageKey){
   if(pageMeta.title) document.title=pageMeta.title;
   const desc=$('meta[data-page-description]');
   if(desc && pageMeta.description) desc.content=pageMeta.description;
+  const keywords=$('meta[name="keywords"]');
+  if(keywords && pageMeta.keywords) keywords.content=pageMeta.keywords;
 
   const nav=$("[data-site-nav]");
   if(nav){
@@ -72,7 +75,7 @@ function applyShared(site,pageKey){
     };
     nav.innerHTML=`
       <div class="nav-side nav-side-left">${left.map(makeLink).join("")}</div>
-      <a class="nav-home-logo ${pageKey==="home"?"active":""}" href="${base+safe(brand.homePath||"home/")}" aria-label="Beranda PPBD" ${pageKey==="home"?'aria-current="page"':""}>
+      <a class="nav-home-logo ${pageKey==="home"?"active":""}" href="${base+safe(brand.homePath||"index.html")}" aria-label="Beranda PPBD" ${pageKey==="home"?'aria-current="page"':""}>
         <img src="${safe(logoPath)}" alt="${safe(brand.logoAlt||"Logo PPBD")}">
       </a>
       <div class="nav-side nav-side-right">${right.map(makeLink).join("")}</div>`;
@@ -96,7 +99,7 @@ function applyPageHero(pageData){
   const rawPath=String(path).trim();
   const imagePath=/^https?:\/\//i.test(rawPath)
     ? rawPath
-    : `../${rawPath.replace(/^\/+/, "")}`;
+    : `${ROOT_PATH}${rawPath.replace(/^\/+/, "")}`;
   hero.dataset.heroImage=path;
   const image=new Image();
   image.decoding="async";
@@ -203,7 +206,7 @@ function renderOrganization(data){
 
   const history=$("#presidentTimeline");
   if(history){
-    const former=[...(data.formerPresidents||[])].sort((a,b)=>String(b.period||"").localeCompare(String(a.period||"")));
+    const former=data.formerPresidents||[];
     history.innerHTML=former.length?former.map((person,i)=>`
       <article class="president-item">
         <span>${safe(person.period||"Periode sebelumnya")}</span>
@@ -265,22 +268,24 @@ function setupIcons(){
   refreshIcons();
 }
 function setupLoader(config){
-  if(config?.enabled===false) return;
+  if(config?.enabled===false){
+    $(".page-loader")?.remove();
+    document.body.classList.remove("is-loading");
+    return;
+  }
   const logo=$("[data-logo]")?.src||"";
-  const overlay=document.createElement("div");
-  overlay.className="page-loader";
-  overlay.innerHTML=`<div class="loader-orbit"><span class="loader-glint"></span><img src="${safe(logo)}" alt="PPBD"></div><span class="loader-caption">${safe(config?.caption||"PPBD")}</span><span class="loader-track"><i></i></span>`;
-  document.body.append(overlay);document.body.classList.add("is-loading");
+  let overlay=$(".page-loader");
+  if(!overlay){
+    overlay=document.createElement("div");
+    overlay.className="page-loader";
+    overlay.innerHTML=`<div class="loader-orbit"><span class="loader-glint"></span><img src="${safe(logo)}" alt="PPBD"></div><span class="loader-caption">${safe(config?.caption||"PPBD")}</span><span class="loader-track"><i></i></span>`;
+    document.body.append(overlay);
+  }
+  const caption=$(".loader-caption",overlay);
+  if(caption) caption.textContent=config?.caption||"PPBD";
+  document.body.classList.add("is-loading");
   const hide=()=>setTimeout(()=>{overlay.classList.add("is-hidden");document.body.classList.remove("is-loading");setTimeout(()=>overlay.remove(),650)},350);
   if(document.readyState==="complete") hide(); else window.addEventListener("load",hide,{once:true});
-  document.addEventListener("click",event=>{
-    const anchor=event.target.closest("a[href]");
-    if(!anchor||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||anchor.target==="_blank") return;
-    const href=anchor.getAttribute("href");
-    if(!href||href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("tel:")||/^https?:\/\//i.test(href)) return;
-    event.preventDefault();overlay.classList.remove("is-hidden");document.body.classList.add("is-loading");
-    setTimeout(()=>window.location.href=anchor.href,Number(config?.duration)||430);
-  });
 }
 function setupParallax(){
   const targets=[
@@ -399,12 +404,14 @@ async function init(){
     setupIcons();setupMotion();setupParallax();setupHeroParallax(motion);setupLoader(loader);
   }catch(error){
     console.error("PPBD website data error:",error);
+    $(".page-loader")?.remove();
+    document.body.classList.remove("is-loading");
     document.body.classList.add("data-error");
     const notice=document.createElement("div");
     notice.className="data-error-notice";
     const isFile=location.protocol==="file:";
     notice.innerHTML=isFile
-      ? `<strong>Website belum dijalankan melalui server lokal.</strong><p>Browser memblokir pembacaan file JSON saat halaman dibuka langsung dari File Explorer.</p><p>Jalankan <code>START-WEBSITE.bat</code> dari folder utama project, lalu buka <a href="http://localhost:8000/home/">http://localhost:8000/home/</a>.</p>`
+      ? `<strong>Website belum dijalankan melalui server lokal.</strong><p>Browser memblokir pembacaan file JSON saat halaman dibuka langsung dari File Explorer.</p><p>Jalankan <code>START-WEBSITE.bat</code> dari folder utama project, lalu buka <a href="http://localhost:8000/">http://localhost:8000/</a>.</p>`
       : `<strong>Data website gagal dimuat.</strong><p>${safe(error.message||"Periksa file JSON dan jalur folder project.")}</p><p>Pastikan folder <code>data</code> berada sejajar dengan folder <code>home</code>, <code>about</code>, dan <code>assets</code>.</p>`;
     document.body.append(notice);
   }
