@@ -567,7 +567,65 @@ async function setupLiquidGlass(){
     }catch(error){console.warn("Liquid Glass tidak dapat dipasang pada elemen:",element,error);}
   });
 }
+function setupPageScrollThumb(){
+  const thumb=document.createElement("div");
+  thumb.className="page-scroll-thumb";
+  thumb.setAttribute("role","scrollbar");
+  thumb.setAttribute("aria-label","Gulir halaman");
+  thumb.setAttribute("aria-controls","main-content");
+  thumb.setAttribute("aria-orientation","vertical");
+  thumb.tabIndex=0;
+  document.body.append(thumb);
+  let dragging=false,pointerStart=0,scrollStart=0,frame=0;
+  const metrics=()=>{
+    const viewport=window.innerHeight;
+    const total=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
+    const maxScroll=Math.max(0,total-viewport);
+    const thumbHeight=maxScroll?Math.min(viewport,Math.max(28,viewport*viewport/total*.55)):viewport;
+    return {viewport,total,maxScroll,thumbHeight,travel:Math.max(0,viewport-thumbHeight)};
+  };
+  const update=()=>{
+    frame=0;
+    const m=metrics();
+    const top=m.maxScroll?(window.scrollY/m.maxScroll)*m.travel:0;
+    thumb.style.height=`${m.thumbHeight}px`;
+    thumb.style.transform=`translate3d(0,${top}px,0)`;
+    thumb.hidden=m.maxScroll<=0;
+    thumb.setAttribute("aria-valuemin","0");
+    thumb.setAttribute("aria-valuemax",String(Math.round(m.maxScroll)));
+    thumb.setAttribute("aria-valuenow",String(Math.round(window.scrollY)));
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
+  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("resize",schedule,{passive:true});
+  new ResizeObserver(schedule).observe(document.body);
+  thumb.addEventListener("pointerdown",event=>{
+    if(thumb.hidden)return;
+    dragging=true;pointerStart=event.clientY;scrollStart=window.scrollY;
+    thumb.setPointerCapture(event.pointerId);event.preventDefault();
+  });
+  thumb.addEventListener("pointermove",event=>{
+    if(!dragging)return;
+    const m=metrics();
+    window.scrollTo(0,scrollStart+(event.clientY-pointerStart)*m.maxScroll/Math.max(1,m.travel));
+  });
+  thumb.addEventListener("pointerup",()=>{dragging=false});
+  thumb.addEventListener("pointercancel",()=>{dragging=false});
+  thumb.addEventListener("keydown",event=>{
+    const m=metrics();let target=window.scrollY;
+    if(event.key==="ArrowDown")target+=40;
+    else if(event.key==="ArrowUp")target-=40;
+    else if(event.key==="PageDown")target+=m.viewport*.9;
+    else if(event.key==="PageUp")target-=m.viewport*.9;
+    else if(event.key==="Home")target=0;
+    else if(event.key==="End")target=m.maxScroll;
+    else return;
+    event.preventDefault();window.scrollTo(0,target);
+  });
+  update();
+}
 async function init(){
+  setupPageScrollThumb();
   try{
     const site=await loadJSON("site.json");
     const pageKey=({beranda:"home",tentang:"about",organisasi:"organization",program:"programs",dhamma:"dhamma",media:"media",kontak:"contact"})[PAGE]||"home";
@@ -591,6 +649,12 @@ async function init(){
       requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector("[data-page-hero]")?.classList.add("hero-ready")));
     }
     await setupLiquidGlass();
+    const scrollThumb=$(".page-scroll-thumb");
+    if(scrollThumb&&window.PPBDGlassElement){
+      try{
+        window.PPBDGlassElement(scrollThumb,{refraction:6,bezel:.9,curvature:3,chroma:.12,specular:.7,specularWidth:1.5,mode:"backdrop",fallback:"blur(8px) saturate(1.35)"});
+      }catch(error){console.warn("Liquid Glass scrollbar thumb could not be initialized:",error);}
+    }
     setupIcons();setupMotion();setupParallax();setupHeroParallax(motion);setupLoader(loader);setupIdleClock(site.idleScreen,site,loadJSON(PAGE_FILES.dhamma).catch(()=>null));
   }catch(error){
     console.error("PPBD website data error:",error);

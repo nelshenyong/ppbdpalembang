@@ -3786,30 +3786,28 @@ html body main>section.about-story h2 {
   }
 }
 
-/* Minimal liquid-glass scrollbar in the site's gold and blue palette. */
+/* Hide the OS scrollbar; the draggable thumb below has no visible track. */
+html,body {scrollbar-width:none!important;-ms-overflow-style:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar {display:none!important;width:0!important;height:0!important}
+.page-scroll-thumb {
+  position:fixed!important;z-index:99999!important;top:0;right:2px;
+  width:9px;height:48px;min-height:28px;border:0!important;border-radius:999px;
+  background:rgba(38,59,112,.78);opacity:.78;cursor:grab;touch-action:none;
+  transition:opacity .18s ease,background-color .18s ease;user-select:none;
+  overflow:visible!important;
+}
+.page-scroll-thumb:hover,.page-scroll-thumb:focus-visible {opacity:1;background:rgba(38,59,112,.72);outline:none}
+.page-scroll-thumb:active {cursor:grabbing}
+@media(max-width:760px){.page-scroll-thumb{right:1px;width:7px}}
+
+/* Keep native scrolling free of section snapping, which can interrupt wheel and touch input. */
 html {
-  scrollbar-width:thin;
-  scrollbar-color:rgba(38,59,112,.48) transparent;
+  scroll-snap-type:none!important;
+  scroll-behavior:auto!important;
 }
-html::-webkit-scrollbar {width:8px;height:8px;background:transparent!important}
-html::-webkit-scrollbar-track,
-html::-webkit-scrollbar-track-piece,
-html::-webkit-scrollbar-corner,
-html::-webkit-scrollbar-button {
-  display:none!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-html::-webkit-scrollbar-thumb {
-  border:0!important;
-  border-radius:999px;
-  background:linear-gradient(180deg,rgba(38,59,112,.4),rgba(228,212,174,.48) 52%,rgba(38,59,112,.4))!important;
-  box-shadow:0 0 8px rgba(38,59,112,.16)!important;
-}
-html::-webkit-scrollbar-thumb:hover {
-  background:linear-gradient(180deg,rgba(38,59,112,.54),rgba(228,212,174,.62) 52%,rgba(38,59,112,.54))!important;
-  box-shadow:0 0 9px rgba(38,59,112,.22)!important;
+main>section {
+  scroll-snap-align:none!important;
+  scroll-snap-stop:normal!important;
 }
 
 /* A soft light sweep passes over the emblem while the idle clock is open. */
