@@ -560,12 +560,6 @@ async function setupLiquidGlass(){
     element.dataset.liquidGlassReady="true";
     return glass;
   };
-  const selector=".nav-home-logo";
-  $$(selector).forEach(element=>{
-    try{
-      window.PPBDGlassElement(element);
-    }catch(error){console.warn("Liquid Glass tidak dapat dipasang pada elemen:",element,error);}
-  });
 }
 function setupPageScrollThumb(){
   const thumb=document.createElement("div");
@@ -576,7 +570,7 @@ function setupPageScrollThumb(){
   thumb.setAttribute("aria-orientation","vertical");
   thumb.tabIndex=0;
   document.body.append(thumb);
-  let dragging=false,pointerStart=0,scrollStart=0,frame=0;
+  let dragging=false,pointerStart=0,scrollStart=0,frame=0,scrollingTimer=0;
   const metrics=()=>{
     const viewport=window.innerHeight;
     const total=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight);
@@ -596,7 +590,12 @@ function setupPageScrollThumb(){
     thumb.setAttribute("aria-valuenow",String(Math.round(window.scrollY)));
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(update)};
-  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("scroll",()=>{
+    schedule();
+    document.body.classList.add("is-scrolling");
+    clearTimeout(scrollingTimer);
+    scrollingTimer=setTimeout(()=>document.body.classList.remove("is-scrolling"),180);
+  },{passive:true});
   window.addEventListener("resize",schedule,{passive:true});
   new ResizeObserver(schedule).observe(document.body);
   thumb.addEventListener("pointerdown",event=>{
@@ -649,13 +648,7 @@ async function init(){
       requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector("[data-page-hero]")?.classList.add("hero-ready")));
     }
     await setupLiquidGlass();
-    const scrollThumb=$(".page-scroll-thumb");
-    if(scrollThumb&&window.PPBDGlassElement){
-      try{
-        window.PPBDGlassElement(scrollThumb,{refraction:6,bezel:.9,curvature:3,chroma:.12,specular:.7,specularWidth:1.5,mode:"backdrop",fallback:"blur(8px) saturate(1.35)"});
-      }catch(error){console.warn("Liquid Glass scrollbar thumb could not be initialized:",error);}
-    }
-    setupIcons();setupMotion();setupParallax();setupHeroParallax(motion);setupLoader(loader);setupIdleClock(site.idleScreen,site,loadJSON(PAGE_FILES.dhamma).catch(()=>null));
+    setupIcons();setupMotion();setupLoader(loader);setupIdleClock(site.idleScreen,site,loadJSON(PAGE_FILES.dhamma).catch(()=>null));
   }catch(error){
     console.error("PPBD website data error:",error);
     $(".page-loader")?.remove();

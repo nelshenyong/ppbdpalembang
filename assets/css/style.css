@@ -3798,6 +3798,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar {display:no
 }
 .page-scroll-thumb:hover,.page-scroll-thumb:focus-visible {opacity:1;background:rgba(38,59,112,.72);outline:none}
 .page-scroll-thumb:active {cursor:grabbing}
+body.is-scrolling .topbar {
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  background:rgba(30,31,33,.9)!important;
+}
 @media(max-width:760px){.page-scroll-thumb{right:1px;width:7px}}
 
 /* Keep native scrolling free of section snapping, which can interrupt wheel and touch input. */
